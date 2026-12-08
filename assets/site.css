@@ -155,8 +155,8 @@ a { color: inherit; }
 .nav-all { color: var(--muted); }
 .nav-all:hover { background: var(--tile); color: var(--ink); }
 .is-hub .nav-all { display: none; }
-.nav-blog { background: var(--ink); color: var(--paper); }
-.nav-blog:hover { background: var(--pink); color: var(--on-color); }
+.site-nav .nav-blog { box-shadow: inset 0 0 0 1px var(--line); }
+.site-nav .nav-blog:hover { background: var(--tile); }
 
 /* --------------------------------------------------------------------------
    글 본문 공통
@@ -472,19 +472,113 @@ a { color: inherit; }
   letter-spacing: -0.015em;
 }
 
-/* 다운로드: 블로그 배포글이 먼저, 바로 받기는 아래 작은 글씨 */
-.prose p.dl { margin-bottom: 1.2rem; }
-.dl .btn { margin-right: 0.9rem; vertical-align: middle; }
-.dl-note { color: var(--muted); font-size: 0.92rem; vertical-align: middle; }
-.dl-break { display: block; height: 0.8rem; }
-.dl-or { color: var(--muted); font-size: 0.88rem; }
-.prose p.dl a.dl-direct {
-  color: var(--muted);
-  font-size: 0.88rem;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 1px;
+/* 채운 버튼은 한 화면에 하나만 둡니다(넓은 화면은 옆 카드, 좁은 화면은 소개 아래 띠).
+   본문 중간의 블로그 링크는 버튼 대신 굵은 글자 링크로 보여 줍니다. */
+.doc .prose p.solo .btn {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 650;
+  white-space: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
 }
-.prose p.dl a.dl-direct:hover { background: none; color: var(--ink); text-decoration-color: var(--ink); }
+.doc .prose p.solo .btn:hover { background: var(--pink); color: var(--on-color); }
+
+/* 다운로드: 두 줄짜리 선택 카드.
+   윗줄은 블로그에서 확인하기(강조), 아랫줄은 GitHub에서 바로 받기(보조). */
+.prose p.dl {
+  --dl-row: 3.1rem;                       /* 아랫줄 높이 */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  margin: 0 0 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  overflow: hidden;
+}
+.doc .prose p.dl .btn {
+  display: block;
+  margin: 0;
+  padding: 1.05rem 4.6rem 0 1.2rem;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  white-space: normal;
+}
+/* 윗줄 전체가 누르는 범위. 올리면 옅은 분홍 */
+.doc .prose p.dl .btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 calc(var(--dl-row) + 1px) 0;
+  transition: background-color 0.15s ease;
+}
+.doc .prose p.dl .btn:hover::before { background: var(--blush); }
+.doc .prose p.dl .btn:focus-visible { outline: none; }
+.doc .prose p.dl .btn:focus-visible::before { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 1.1rem 1.1rem 0 0; }
+/* 윗줄 오른쪽 화살표 동그라미 */
+.doc .prose p.dl .btn::after {
+  content: "";
+  position: absolute;
+  right: 1.1rem;
+  top: calc((100% - var(--dl-row) - 1px) / 2);
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--arrow) center / 1rem no-repeat;
+  transition: background-color 0.15s ease, border-color 0.15s ease, background-position 0.2s ease;
+}
+.doc .prose p.dl .btn:hover::after {
+  border-color: var(--pink);
+  background-color: var(--pink);
+  background-image: var(--arrow-dark);
+  background-position: calc(50% + 2px) 50%;
+}
+.dl-note {
+  padding: 0.1rem 4.6rem 1.05rem 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  pointer-events: none;
+}
+.dl-break { display: block; height: 1px; background: var(--line); }
+.dl-or { display: none; }
+.prose p.dl a.dl-direct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--dl-row);
+  padding: 0 1.85rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.prose p.dl a.dl-direct::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: var(--arrow) center / 0.9rem no-repeat;
+  opacity: 0.5;
+}
+.prose p.dl a.dl-direct:hover { background: var(--tile); color: var(--ink); }
+.prose p.dl a.dl-direct:hover::after { opacity: 1; }
 
 /* 패치 정보 표(2칸짜리): 두 줄로 나열한 정보 카드처럼 */
 .prose table {
@@ -583,6 +677,11 @@ a { color: inherit; }
 }
 .rail .btn { width: 100%; }
 
+/* 넓은 화면에서는 옆 카드에 버튼이 늘 보이므로, 소개 아래 안내 띠는 숨깁니다. */
+@media (min-width: 60.0625rem) {
+  .doc .prose p:not(.solo):has(> strong > .btn) { display: none; }
+}
+
 /* --------------------------------------------------------------------------
    하단
    -------------------------------------------------------------------------- */
@@ -645,11 +744,12 @@ a { color: inherit; }
 
   .prose p:not(.solo):has(> strong > .btn) > strong { padding: 1.1rem 1.15rem 1.15rem; }
   .prose p:not(.solo):has(> strong > .btn) .btn,
-  .prose p.solo .btn,
-  .prose p.dl .btn { width: 100%; }
-  .dl .btn { margin-right: 0; }
-  .dl-note { display: block; margin-top: 0.65rem; }
-  .dl-break { height: 0.35rem; }
+  .hub p.solo .btn { width: 100%; }
+
+  .doc .prose p.dl .btn { padding-right: 4.2rem; }
+  .dl-note { padding-right: 4.2rem; }
+  .doc .prose p.dl .btn::after { width: 2.25rem; height: 2.25rem; margin-top: -1.125rem; }
+  .prose p.dl a.dl-direct { padding-right: 1.72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
