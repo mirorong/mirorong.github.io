@@ -1,0 +1,657 @@
+/* ==========================================================================
+   미로롱 한글패치 — 공통 디자인
+   대표 저장소(mirorong.github.io)의 /assets/site.css 한 곳에만 둡니다.
+   7개 페이지가 모두 이 파일을 불러오므로, 여기만 고치면 전체가 바뀝니다.
+   ========================================================================== */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css");
+
+/* --------------------------------------------------------------------------
+   색과 글꼴. 흰 바탕과 검정 글씨가 기본이고, 분홍은 프로필 그림의 머리색에서
+   가져와 강조할 곳에만 조금 씁니다.
+   -------------------------------------------------------------------------- */
+:root {
+  --paper: #ffffff;
+  --ink: #0f0d10;
+  --soft: #3f393e;
+  --muted: #6b646a;
+  --line: #ebe7ea;
+  --tile: #f5f2f4;
+  --blush: #fff0f6;
+  --pink: #fdaac8;
+  --on-color: #0f0d10;            /* 분홍 위에 올리는 글자색 */
+
+  --face: url("https://avatars.githubusercontent.com/mirorong?size=200");
+
+  --sans: "Pretendard JP Variable", "Pretendard Variable", Pretendard, -apple-system,
+          BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+
+  --page: 66rem;
+  --gutter: 1.5rem;
+
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230f0d10' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
+  --arrow-dark: var(--arrow);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #100e11;
+    --ink: #f4eff3;
+    --soft: #d2cad0;
+    --muted: #a39aa1;
+    --line: #2c262b;
+    --tile: #1c181c;
+    --blush: #2a1a22;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f4eff3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
+    --arrow-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230f0d10' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");
+  }
+}
+
+/* --------------------------------------------------------------------------
+   바탕
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: -0.008em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--pink); color: var(--on-color); }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+
+.wrap {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus {
+  left: 1rem; top: 1rem; z-index: 10;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   버튼: 검정이 기본, 올리면 분홍
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.2rem;
+  border-radius: 0.85rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.96rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover { background: var(--pink); color: var(--on-color); }
+
+/* --------------------------------------------------------------------------
+   상단
+   -------------------------------------------------------------------------- */
+.site-head { border-bottom: 1px solid var(--line); }
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+.brand-mark {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  background: #fff var(--face) center / cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.site-nav { display: flex; align-items: center; gap: 0.35rem; }
+.site-nav a {
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nav-all { color: var(--muted); }
+.nav-all:hover { background: var(--tile); color: var(--ink); }
+.is-hub .nav-all { display: none; }
+.nav-blog { background: var(--ink); color: var(--paper); }
+.nav-blog:hover { background: var(--pink); color: var(--on-color); }
+
+/* --------------------------------------------------------------------------
+   글 본문 공통
+   -------------------------------------------------------------------------- */
+.prose h1 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.prose h2 {
+  margin: 3.75rem 0 1.1rem;
+  font-size: 1.32rem;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+.prose h3 {
+  margin: 2rem 0 0.55rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.prose p { margin: 0 0 1.1rem; }
+.prose strong { font-weight: 650; }
+
+/* 본문 링크: 분홍 밑줄, 올리면 형광펜처럼 칠해짐 */
+.prose p a:not(.btn),
+.site-foot a {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+  transition: background-color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.prose p a:not(.btn):hover,
+.site-foot a:hover {
+  background: var(--pink);
+  color: var(--on-color);
+  text-decoration-color: var(--pink);
+}
+
+.prose code {
+  padding: 0.14em 0.42em;
+  border-radius: 0.4rem;
+  background: var(--tile);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  letter-spacing: 0;
+}
+.prose img { max-width: 100%; height: auto; border-radius: 0.9rem; }
+.prose hr { margin: 3rem 0; border: 0; border-top: 1px solid var(--line); }
+
+/* 일반 목록 */
+.prose ul { margin: 0 0 1.1rem; padding: 0; list-style: none; }
+.prose ul > li { position: relative; margin: 0.4rem 0; padding-left: 1.15rem; }
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.76em;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+/* 순서 목록: 번호는 옅은 회색 칸에 */
+.prose ol { margin: 0 0 1.1rem; padding: 0; list-style: none; counter-reset: step; }
+.prose ol > li {
+  position: relative;
+  margin: 0 0 0.85rem;
+  padding-left: 2.75rem;
+  counter-increment: step;
+}
+.prose ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.55rem;
+  background: var(--tile);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   줄 목록: 링크로 시작하는 목록. 줄 전체를 누르면 첫 링크로 갑니다.
+   대표 페이지의 게임 목록과 패치 페이지의 "다른 한글패치"가 여기에 해당합니다.
+   -------------------------------------------------------------------------- */
+.prose :where(ul:has(> li > a:first-child)) { margin: 0; }
+
+.prose ul > li:has(> a:first-child) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.8rem;
+  row-gap: 0.15rem;
+  margin: 0 -1rem;
+  padding: 1.1rem 4.4rem 1.1rem 1rem;
+  border-radius: 1.1rem;
+  transition: background-color 0.15s ease;
+}
+.prose ul > li:has(> a:first-child):hover { background: var(--blush); }
+.prose ul > li:has(> a:first-child:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* 줄 사이의 가는 선 (올린 줄과 그 다음 줄의 선은 숨김) */
+.prose ul > li:has(> a:first-child)::before {
+  left: 1rem;
+  right: 1rem;
+  top: 0;
+  width: auto;
+  height: 1px;
+  border-radius: 0;
+  background: var(--line);
+}
+.prose ul > li:has(> a:first-child):first-child::before,
+.prose ul > li:has(> a:first-child):hover::before,
+.prose ul > li:has(> a:first-child):hover + li::before { background: transparent; }
+
+.prose ul > li > a:first-child {
+  flex: 0 0 100%;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.prose ul > li > a:first-child:focus-visible { outline: none; }
+
+/* 누르는 범위를 줄 전체로 */
+.prose ul > li > a:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+/* 오른쪽 화살표 동그라미 */
+.prose ul > li > a:first-child::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--arrow) center / 1rem no-repeat;
+  transition: background-color 0.15s ease, border-color 0.15s ease, background-position 0.2s ease;
+}
+.prose ul > li:hover > a:first-child::after {
+  border-color: var(--pink);
+  background-color: var(--pink);
+  background-image: var(--arrow-dark);
+  background-position: calc(50% + 2px) 50%;
+}
+
+.prose ul > li > small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+}
+/* 두 번째 링크(GitHub)는 조용한 보조 링크 */
+.prose ul > li > a:first-child ~ a:last-child {
+  position: relative;
+  z-index: 1;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.prose ul > li > a:first-child ~ a:last-child:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* 블로그 글로 가는 줄: 무엇을 보게 되는지 오른쪽에 표시 */
+.prose ul > li:has(> a:first-child[href*="tistory.com"]) { padding-right: 9.6rem; }
+.prose ul > li:has(> a:first-child[href*="tistory.com"])::after {
+  content: "설치 가이드";
+  position: absolute;
+  right: 4.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+.prose ul > li:has(> a:first-child[href*="tistory.com"]):hover::after { color: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   대표 페이지
+   -------------------------------------------------------------------------- */
+.hub {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  padding: 5.5rem 0 6rem;
+}
+.hub > * { grid-column: 1 / -1; }
+
+/* 첫 화면: 제목, 소개, 블로그 버튼. 아래 목록과 같은 세로선에 맞춥니다. */
+.hub > h1 {
+  grid-column: 4 / 13;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.16;
+}
+.hub > h1 + p {
+  grid-column: 4 / 13;
+  max-width: 35em;
+  margin: 1.5rem 0 0;
+  color: var(--soft);
+  font-size: 1.14rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.hub > h1 + p + p {
+  grid-column: 4 / 13;
+  margin: 2rem 0 0;
+}
+
+/* 갈래 이름은 왼쪽 칸, 목록은 오른쪽 칸 */
+.hub > h2 {
+  grid-column: 1 / 4;
+  margin: 3.75rem 0 0;
+  padding: 1.9rem 1rem 0 0;
+  border-top: 1px solid var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hub > h2 + ul,
+.hub > h2 + p {
+  grid-column: 4 / 13;
+  margin: 3.75rem 0 0;
+  border-top: 1px solid var(--ink);
+}
+.hub > h2 + ul { padding-top: 0.45rem; }
+.hub > h2 + p {
+  padding-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.hub > h2:first-of-type,
+.hub > h2:first-of-type + ul { margin-top: 5.5rem; }
+
+.hub > ul > li:has(> a:first-child) { padding-top: 1.3rem; padding-bottom: 1.3rem; }
+.hub > ul > li > a:first-child { font-size: 1.22rem; }
+
+/* --------------------------------------------------------------------------
+   패치 페이지
+   -------------------------------------------------------------------------- */
+.doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.5rem;
+  column-gap: 5rem;
+  align-items: start;
+  padding: 4.75rem 0 6rem;
+}
+.doc > .prose { max-width: 41rem; }
+
+.doc h1 { font-size: clamp(1.95rem, 4.6vw, 2.85rem); }
+.aka {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.aka .paren { display: none; }
+
+.doc h1 + p {
+  margin-top: 1.7rem;
+  color: var(--soft);
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+.doc h1 + p strong { color: var(--ink); }
+
+/* 블로그 안내 띠: 설명은 왼쪽, 버튼은 오른쪽 */
+.prose p:has(> strong > .btn) { margin: 1.9rem 0; }
+.prose p:not(.solo):has(> strong > .btn) > strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 0.95rem 0.95rem 0.95rem 1.35rem;
+  border-radius: 1.15rem;
+  background: var(--blush);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* 다운로드: 블로그 배포글이 먼저, 바로 받기는 아래 작은 글씨 */
+.prose p.dl { margin-bottom: 1.2rem; }
+.dl .btn { margin-right: 0.9rem; vertical-align: middle; }
+.dl-note { color: var(--muted); font-size: 0.92rem; vertical-align: middle; }
+.dl-break { display: block; height: 0.8rem; }
+.dl-or { color: var(--muted); font-size: 0.88rem; }
+.prose p.dl a.dl-direct {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+}
+.prose p.dl a.dl-direct:hover { background: none; color: var(--ink); text-decoration-color: var(--ink); }
+
+/* 패치 정보 표(2칸짜리): 두 줄로 나열한 정보 카드처럼 */
+.prose table {
+  width: 100%;
+  margin: 0 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+.prose th, .prose td {
+  padding: 0.7rem 0.9rem 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th { color: var(--muted); font-size: 0.82rem; font-weight: 500; }
+
+.prose table:not(:has(td:nth-child(3))) {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+}
+.prose table:not(:has(td:nth-child(3))) thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.prose table:not(:has(td:nth-child(3))) tbody {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+.prose table:not(:has(td:nth-child(3))) tr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.95rem 1.2rem 1rem;
+  background: var(--paper);
+}
+.prose table:not(:has(td:nth-child(3))) tr:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.prose table:not(:has(td:nth-child(3))) td { padding: 0; border: 0; }
+.prose table:not(:has(td:nth-child(3))) td:first-child {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.prose table:not(:has(td:nth-child(3))) td:last-child {
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+}
+
+/* 옆 칸: 블로그 배포글 안내 (넓은 화면에서만, 스크롤해도 따라옴) */
+.rail { position: sticky; top: 2rem; }
+.rail-card {
+  padding: 1.6rem 1.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+}
+.rail-face {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.95rem;
+  background: #fff var(--face) center / cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.rail-title {
+  margin: 1.1rem 0 0.9rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+.rail-list { margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.rail-list li {
+  position: relative;
+  margin: 0.3rem 0;
+  padding-left: 1.2rem;
+  color: var(--soft);
+  font-size: 0.93rem;
+}
+.rail-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.74em;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.rail .btn { width: 100%; }
+
+/* --------------------------------------------------------------------------
+   하단
+   -------------------------------------------------------------------------- */
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 3rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.site-foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+}
+.site-foot p { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   좁은 화면
+   -------------------------------------------------------------------------- */
+@media (max-width: 60rem) {
+  .doc { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+}
+
+@media (max-width: 54rem) {
+  .hub { padding: 3.25rem 0 4.5rem; }
+  .hub > h1,
+  .hub > h1 + p,
+  .hub > h1 + p + p,
+  .hub > h2,
+  .hub > h2 + ul,
+  .hub > h2 + p { grid-column: 1 / -1; }
+
+  .hub > h2 { margin-top: 3.25rem; padding: 1.3rem 0 0.2rem; }
+  .hub > h2 + ul,
+  .hub > h2 + p { margin-top: 0; border-top: 0; }
+  .hub > h2 + p { padding-top: 0.6rem; }
+  .hub > h2:first-of-type { margin-top: 3.5rem; }
+  .hub > h2:first-of-type + ul { margin-top: 0; }
+}
+
+@media (max-width: 34rem) {
+  :root { --gutter: 1.25rem; }
+  body { font-size: 1rem; }
+
+  .site-head .wrap { min-height: 4rem; }
+  .brand-mark { width: 2rem; height: 2rem; border-radius: 0.62rem; }
+
+  .doc { padding: 2.75rem 0 4.5rem; }
+  .prose h2 { margin-top: 3rem; font-size: 1.22rem; }
+
+  /* 좁은 화면의 줄 목록: 글자 표시는 빼고 화살표만 */
+  .prose ul > li:has(> a:first-child[href*="tistory.com"]) { padding-right: 4.2rem; }
+  .prose ul > li:has(> a:first-child[href*="tistory.com"])::after { content: none; }
+  .prose ul > li > a:first-child::after { width: 2.25rem; height: 2.25rem; margin-top: -1.125rem; }
+  .hub > ul > li > a:first-child { font-size: 1.12rem; }
+
+  .prose table:not(:has(td:nth-child(3))) tbody { grid-template-columns: minmax(0, 1fr); }
+
+  .prose p:not(.solo):has(> strong > .btn) > strong { padding: 1.1rem 1.15rem 1.15rem; }
+  .prose p:not(.solo):has(> strong > .btn) .btn,
+  .prose p.solo .btn,
+  .prose p.dl .btn { width: 100%; }
+  .dl .btn { margin-right: 0; }
+  .dl-note { display: block; margin-top: 0.65rem; }
+  .dl-break { height: 0.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
