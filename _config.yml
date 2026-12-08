@@ -1,5 +1,6 @@
 title: 미로롱 한글패치
 description: "전국무쌍, 도검난무 무쌍 등 스팀 게임 비공식 한글패치 모음. 게임별 다운로드와 설치 방법을 안내합니다."
 lang: ko
+hub: true
 plugins:
   - jekyll-seo-tag
