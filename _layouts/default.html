@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+  <style>
+    :root {
+      --paper: #f4f5f8;
+      --card: #ffffff;
+      --ink: #151a30;
+      --muted: #5a6079;
+      --line: #d9dce7;
+      --indigo: #2b3f9c;
+      --gold: #f4b63f;
+      --gold-deep: #e2a022;
+      --display: "Black Han Sans", "Pretendard Variable", Pretendard, sans-serif;
+      --body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+              "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    a { color: var(--indigo); text-underline-offset: 0.18em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible,
+    .site-blog:focus-visible {
+      outline: 3px solid var(--indigo);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* 상단 */
+    .site-head {
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+    .site-head .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4rem;
+    }
+    .site-name {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .site-mark {
+      display: grid;
+      place-items: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.45rem;
+      background: var(--indigo);
+      color: #fff;
+      font-family: var(--display);
+      font-size: 1.35rem;
+      line-height: 1;
+      padding-top: 0.1em;
+    }
+    .site-blog {
+      flex: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .site-blog:hover { background: var(--gold-deep); color: var(--ink); }
+
+    /* 본문 */
+    .page { padding-top: 1px; padding-bottom: 4rem; }
+
+    .page h1 {
+      margin: 3rem 0 1.25rem;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 5.2vw, 2.5rem);
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      text-wrap: balance;
+    }
+    .page h2 {
+      margin: 3.25rem 0 0.9rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--ink);
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .page h3 {
+      margin: 2rem 0 0.5rem;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .page p { margin: 0 0 1rem; }
+
+    /* 블로그로 안내하는 문단: 굵은 글씨만 들어 있는 문단 */
+    .page p:has(> strong:only-child a) {
+      margin: 1.5rem 0;
+      padding: 0.95rem 1.2rem;
+      border-radius: 0.7rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .page p:has(> strong:only-child a) strong { font-weight: 700; }
+    .page p:has(> strong:only-child a) a { color: var(--ink); }
+
+    /* 일반 목록 */
+    .page ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+    .page ul li { margin: 0.3rem 0; }
+    .page ul li::marker { color: var(--muted); }
+
+    /* 링크로 시작하는 목록: 줄 단위 목록으로 */
+    .page ul:has(> li > a:first-child) {
+      padding-left: 0;
+      list-style: none;
+    }
+    .page ul > li:has(> a:first-child) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 1rem;
+      align-items: center;
+      margin: 0;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .page ul > li > a:first-child {
+      grid-column: 1;
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    .page ul > li > a:first-child:hover {
+      color: var(--indigo);
+      text-decoration: underline;
+    }
+    .page ul > li > small {
+      grid-column: 1;
+      grid-row: 2;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .page ul > li > a:first-child ~ a:last-child {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      padding: 0.3rem 0.85rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .page ul > li > a:first-child ~ a:last-child:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* 설치 순서 */
+    .page ol {
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    .page ol > li {
+      position: relative;
+      margin: 0 0 0.7rem;
+      padding-left: 2.6rem;
+      counter-increment: step;
+    }
+    .page ol > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.12rem;
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* 표 */
+    .page table {
+      width: 100%;
+      margin: 0 0 1.25rem;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    .page th,
+    .page td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .page thead th {
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .page tbody tr:last-child td { border-bottom: 0; }
+    .page tbody td:first-child {
+      width: 7.5rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .page code {
+      padding: 0.1em 0.38em;
+      border-radius: 0.3rem;
+      background: #e6e9f2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .page img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+    .page hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+    /* 하단 */
+    .site-foot {
+      border-top: 1px solid var(--line);
+      padding: 1.75rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .site-foot p { margin: 0 0 0.4rem; }
+    .site-foot a { color: var(--muted); }
+    .site-foot a:hover { color: var(--ink); }
+
+    @media (max-width: 30rem) {
+      body { font-size: 16px; }
+      .page tbody td:first-child { width: 5.5rem; }
+      .page th, .page td { padding: 0.55rem 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="site-name" href="https://mirorong.github.io/">
+        <span class="site-mark" aria-hidden="true">한</span>
+        <span>{{ site.title | default: "미로롱 한글패치" }}</span>
+      </a>
+      <a class="site-blog" href="https://mirorong0323.tistory.com/">블로그 가기</a>
+    </div>
+  </header>
+
+  <main class="page wrap">
+    {{ content }}
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>팬이 만든 비공식 한글패치입니다. 새 패치 소식과 설치 가이드는 <a href="https://mirorong0323.tistory.com/">미로롱 블로그</a>에 올립니다.</p>
+      <p><a href="https://mirorong.github.io/">한글패치 전체 목록</a></p>
+    </div>
+  </footer>
+</body>
+</html>
