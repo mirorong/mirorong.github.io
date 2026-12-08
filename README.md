@@ -6,15 +6,15 @@
 
 ## 무쌍 시리즈
 
-- [전국무쌍 5 한글패치](https://mirorong.github.io/SamuraiWarriors5-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/3)
-- [전국무쌍 4 DX 한글패치](https://mirorong.github.io/SamuraiWarriors4DX-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/1)
-- [전국무쌍 : 사나다마루 한글패치](https://mirorong.github.io/SamuraiWarriors-Spirit-of-Sanada-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/6)
-- [도검난무 무쌍 한글패치](https://mirorong.github.io/ToukenRanbuWarriors-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/7)
+- [전국무쌍 5 한글패치](https://mirorong.github.io/SamuraiWarriors5-KoreanPatch/) <small>SAMURAI WARRIORS 5 / 戦国無双5</small> [블로그 글](https://mirorong0323.tistory.com/3)
+- [전국무쌍 4 DX 한글패치](https://mirorong.github.io/SamuraiWarriors4DX-KoreanPatch/) <small>SAMURAI WARRIORS 4 DX / 戦国無双4 DX</small> [블로그 글](https://mirorong0323.tistory.com/1)
+- [전국무쌍 : 사나다마루 한글패치](https://mirorong.github.io/SamuraiWarriors-Spirit-of-Sanada-KoreanPatch/) <small>SAMURAI WARRIORS : Spirit of Sanada / 戦国無双 ～真田丸～</small> [블로그 글](https://mirorong0323.tistory.com/6)
+- [도검난무 무쌍 한글패치](https://mirorong.github.io/ToukenRanbuWarriors-KoreanPatch/) <small>TOUKEN RANBU WARRIORS / 刀剣乱舞無双</small> [블로그 글](https://mirorong0323.tistory.com/7)
 
 ## 어드벤처·퍼즐
 
-- [테네브리스 솜니아 한글패치](https://mirorong.github.io/TenebrisSomnia-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/4)
-- [인 버비스 버투스 한글패치](https://mirorong.github.io/InVerbisVirtus-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/5)
+- [테네브리스 솜니아 한글패치](https://mirorong.github.io/TenebrisSomnia-KoreanPatch/) <small>Tenebris Somnia</small> [블로그 글](https://mirorong0323.tistory.com/4)
+- [인 버비스 버투스 한글패치](https://mirorong.github.io/InVerbisVirtus-KoreanPatch/) <small>In Verbis Virtus</small> [블로그 글](https://mirorong0323.tistory.com/5)
 
 ## 안내
 
