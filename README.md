@@ -1,0 +1,21 @@
+# 스팀 게임 비공식 한글패치 모음
+
+미로롱이 직접 번역해 무료로 배포하는 스팀 게임 한글패치 목록입니다. 게임 이름을 누르면 다운로드와 설치 방법을 볼 수 있습니다.
+
+새 패치 소식과 자세한 설치 가이드는 **[미로롱 블로그](https://mirorong0323.tistory.com/)** 에 올립니다.
+
+## 무쌍 시리즈
+
+- [전국무쌍 5 한글패치](https://mirorong.github.io/SamuraiWarriors5-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/3)
+- [전국무쌍 4 DX 한글패치](https://mirorong.github.io/SamuraiWarriors4DX-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/1)
+- [전국무쌍 : 사나다마루 한글패치](https://mirorong.github.io/SamuraiWarriors-Spirit-of-Sanada-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/6)
+- [도검난무 무쌍 한글패치](https://mirorong.github.io/ToukenRanbuWarriors-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/7)
+
+## 어드벤처·퍼즐
+
+- [테네브리스 솜니아 한글패치](https://mirorong.github.io/TenebrisSomnia-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/4)
+- [인 버비스 버투스 한글패치](https://mirorong.github.io/InVerbisVirtus-KoreanPatch/) · [블로그 글](https://mirorong0323.tistory.com/5)
+
+## 안내
+
+모든 패치는 팬이 만든 비공식 번역물이며 무료입니다. 패치 파일의 판매와 유료 재배포를 금지합니다. 오역이나 버그 제보는 각 블로그 글의 댓글로 받습니다.
